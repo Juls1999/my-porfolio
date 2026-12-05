@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Julius Alivio | Developer Portfolio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              cyber: {
+                cyan: "#00f5ff",
+                purple: "#a855f7",
+                pink: "#ff2e93",
+                dark: "#080b14",
+                card: "#101522",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+            boxShadow: {
+              neon: "0 0 20px rgba(0,245,255,.25)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      body {
+        background-color: #080b14;
+        color: #e5e7eb;
+      }
+
+      .orb {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      .grid-bg {
+        background-image:
+          linear-gradient(rgba(0, 245, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 245, 255, 0.035) 1px, transparent 1px);
+        background-size: 45px 45px;
+      }
+
+      .neon-text {
+        color: #00f5ff;
+        text-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+      }
+
+      .gradient-text {
+        background: linear-gradient(90deg, #00f5ff, #a855f7, #ff2e93);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* Default / Night Mode */
+      .neon-border {
+        border: 1px solid rgba(0, 245, 255, 0.2);
+        transition: 0.3s ease;
+      }
+
+      .neon-border:hover {
+        border-color: #00f5ff;
+        box-shadow: 0 0 25px rgba(0, 245, 255, 0.12);
+        transform: translateY(-5px);
+      }
+
+      /* Day Mode */
+      html:not(.dark) .neon-border {
+        border-color: #cbd5e1;
+      }
+
+      html:not(.dark) .neon-border:hover {
+        border-color: #0891b2;
+        box-shadow: 0 8px 25px rgba(8, 145, 178, 0.12);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(25px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+
+      .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .orb {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      .pulse-dot {
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        50% {
+          box-shadow: 0 0 15px #00f5ff;
+        }
+      }
+
+      /* Light mode */
+      html:not(.dark) body {
+        background: #f8fafc;
+        color: #111827;
+      }
+
+      html:not(.dark) .surface {
+        background: #ffffff;
+        border-color: #e2e8f0;
+      }
+
+      html:not(.dark) .muted {
+        color: #64748b;
+      }
+
+      html:not(.dark) .grid-bg {
+        background-image:
+          linear-gradient(rgba(0, 100, 120, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 100, 120, 0.06) 1px, transparent 1px);
+      }
+
+      html:not(.dark) nav {
+        background: rgba(248, 250, 252, 0.85);
+        border-color: #e2e8f0;
+      }
+
+      .nav-link {
+        position: relative;
+        color: #9ca3af;
+        transition: color 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: #00f5ff;
+      }
+
+      .nav-link.active {
+        color: #00f5ff;
+      }
+
+      .nav-link.active::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: #00f5ff;
+        box-shadow: 0 0 10px #00f5ff;
+        border-radius: 2px;
+      }
+
+      /* Day mode */
+      html:not(.dark) .nav-link {
+        color: #64748b;
+      }
+
+      html:not(.dark) .nav-link:hover,
+      html:not(.dark) .nav-link.active {
+        color: #0891b2;
+      }
+
+      html:not(.dark) .nav-link.active::after {
+        background: #0891b2;
+        box-shadow: 0 0 8px rgba(8, 145, 178, 0.3);
+      }
+
+      html:not(.dark) #scrollProgress {
+        background-color: #0891b2;
+        box-shadow: 0 0 8px rgba(8, 145, 178, 0.4);
+      }
+
+      html:not(.dark) #backToTop {
+        background: rgba(255, 255, 255, 0.9);
+        border-color: rgba(8, 145, 178, 0.3);
+        color: #0891b2;
+      }
+
+      html:not(.dark) #backToTop:hover {
+        background: #0891b2;
+        color: white;
+        border-color: #0891b2;
+      }
+    </style>
+  </head>
+
+  <body class="font-sans selection:bg-cyan-400 selection:text-black">
+    <!-- Scroll Progress Bar -->
+    <div
+      id="scrollProgress"
+      class="fixed left-0 top-0 z-[100] h-[3px] w-full origin-left scale-x-0 bg-cyan-400 shadow-[0_0_10px_#00f5ff]"
+      style="transform: scaleX(0)"
+    ></div>
+
+    <!-- NAVIGATION -->
+    <nav
+      class="fixed top-0 z-50 w-full border-b border-white/10 bg-[#080b14]/80 backdrop-blur-xl"
+    >
+      <div
+        class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4"
+      >
+        <a href="#" class="font-mono text-xl font-bold">
+          <span class="neon-text">&lt;</span>
+          JULIUS
+          <span class="neon-text">/&gt;</span>
+        </a>
+
+        <div class="hidden items-center gap-8 text-sm md:flex">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button
+            id="themeToggle"
+            class="rounded-lg border border-white/10 p-2 hover:border-cyan-400"
+          >
+            <i data-lucide="sun" class="h-5 w-5"></i>
+          </button>
+
+          <button id="menuToggle" class="md:hidden">
+            <i data-lucide="menu" class="h-6 w-6"></i>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="mobileMenu"
+        class="hidden border-t border-white/10 p-5 md:hidden"
+      >
+        <div class="flex flex-col gap-5 text-sm text-gray-400">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section
+      id="home"
+      class="grid-bg relative flex min-h-screen items-center overflow-hidden px-6 pt-24"
+    >
+      <div
+        class="orb absolute right-10 top-40 h-72 w-72 rounded-full bg-cyan-500/10 blur-[100px]"
+      ></div>
+
+      <div
+        class="orb absolute bottom-20 left-10 h-72 w-72 rounded-full bg-purple-500/10 blur-[100px]"
+      ></div>
+
+      <div
+        class="relative mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2"
+      >
+        <!-- LEFT: INTRODUCTION -->
+        <div class="relative z-10">
+          <div
+            class="mb-8 flex items-center gap-3 font-mono text-sm text-cyan-400"
+          >
+            <span class="h-2 w-2 rounded-full bg-cyan-400"></span>
+            AVAILABLE FOR OPPORTUNITIES
+          </div>
+
+          <p class="mb-4 font-mono text-gray-400">Hello, World! I'm</p>
+
+          <h1 class="text-5xl font-extrabold leading-tight sm:text-7xl">
+            Julius <br />
+            <span class="gradient-text">Alivio.</span>
+          </h1>
+
+          <h2 class="mt-7 text-xl font-semibold sm:text-2xl">
+            Full Stack <span class="neon-text">Developer</span>
+          </h2>
+
+          <p class="muted mt-5 max-w-xl leading-8 text-gray-400">
+            I transform designs and ideas into functional, responsive, and
+            user-friendly web applications. Passionate about building meaningful
+            digital experiences.
+          </p>
+
+          <div class="mt-9 flex flex-wrap gap-4">
+            <a
+              href="#projects"
+              class="flex items-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 font-semibold text-black transition hover:bg-cyan-300"
+            >
+              View Projects
+              <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+            </a>
+
+            <a
+              href="#contact"
+              class="rounded-lg border border-white/20 px-6 py-3 transition hover:border-cyan-400 hover:text-cyan-400"
+            >
+              Contact Me
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT: CYBERPUNK AVATAR -->
+        <div
+          class="relative mx-auto flex w-full max-w-md items-center justify-center"
+        >
+          <!-- Background glow -->
+          <div
+            class="absolute h-72 w-72 rounded-full bg-cyan-400/20 blur-[100px]"
+          ></div>
+
+          <div
+            class="absolute h-64 w-64 rounded-full bg-purple-500/20 blur-[100px]"
+          ></div>
+
+          <!-- Rotating ring -->
+          <div
+            class="absolute h-80 w-80 rounded-full border border-cyan-400/20 animate-[spin_20s_linear_infinite]"
+          ></div>
+
+          <div
+            class="absolute h-72 w-72 rounded-full border border-dashed border-purple-400/30 animate-[spin_30s_linear_infinite_reverse]"
+          ></div>
+
+          <!-- Avatar image -->
+          <div
+            class="orb relative z-10 w-full overflow-hidden rounded-3xl border border-cyan-400/30 shadow-neon"
+          >
+            <img
+              src="images/avatar.png"
+              alt="Cyberpunk developer avatar"
+              class="h-full w-full object-cover"
+            />
+          </div>
+
+          <!-- Floating badge -->
+          <div
+            class="absolute -bottom-5 -left-5 z-20 rounded-xl border border-cyan-400/30 bg-white/90 dark:bg-[#101522]/90 p-4 backdrop-blur-xl shadow-lg"
+          >
+            <div class="flex items-center gap-3">
+              <i data-lucide="code-2" class="text-cyan-500"></i>
+
+              <div>
+                <p class="text-sm font-bold text-gray-900 dark:text-white">
+                  Developer
+                </p>
+
+                <p class="font-mono text-xs text-gray-500 dark:text-gray-400">
+                  Building the future
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="px-6 py-28">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal mb-14">
+          <p class="font-mono text-sm neon-text">// 01. ABOUT ME</p>
+          <h2 class="mt-3 text-4xl font-bold">
+            More than just <span class="gradient-text">code.</span>
+          </h2>
+        </div>
+
+        <div class="grid gap-10 md:grid-cols-2">
+          <div class="reveal">
+            <p class="muted leading-8 text-gray-400">
+              I'm a Full Stack Developer with 1 year and 2 months of
+              professional experience in web development.
+
+              <br /><br />
+
+              I enjoy translating UI designs and prototypes into real-world
+              applications, developing both frontend interfaces and backend
+              functionality.
+
+              <br /><br />
+
+              My goal is to build applications that are not only functional but
+              also intuitive, maintainable, and visually appealing.
+            </p>
+          </div>
+
+          <div class="reveal grid grid-cols-2 gap-4">
+            <div class="surface neon-border rounded-xl bg-[#101522] p-6">
+              <i data-lucide="code-2" class="mb-5 text-cyan-400"></i>
+              <h3 class="font-bold">Development</h3>
+              <p class="muted mt-2 text-sm text-gray-400">
+                Building functional applications
+              </p>
+            </div>
+
+            <div class="surface neon-border rounded-xl bg-[#101522] p-6">
+              <i data-lucide="layout" class="mb-5 text-purple-400"></i>
+              <h3 class="font-bold">Frontend</h3>
+              <p class="muted mt-2 text-sm text-gray-400">
+                Responsive user interfaces
+              </p>
+            </div>
+
+            <div class="surface neon-border rounded-xl bg-[#101522] p-6">
+              <i data-lucide="database" class="mb-5 text-pink-400"></i>
+              <h3 class="font-bold">Backend</h3>
+              <p class="muted mt-2 text-sm text-gray-400">
+                APIs and database integration
+              </p>
+            </div>
+
+            <div class="surface neon-border rounded-xl bg-[#101522] p-6">
+              <i data-lucide="lightbulb" class="mb-5 text-cyan-400"></i>
+              <h3 class="font-bold">Problem Solving</h3>
+              <p class="muted mt-2 text-sm text-gray-400">
+                Practical technical solutions
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="grid-bg px-6 py-28">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal mb-14">
+          <p class="font-mono text-sm neon-text">// 02. TECH STACK</p>
+          <h2 class="mt-3 text-4xl font-bold">
+            Tools of the <span class="gradient-text">trade.</span>
+          </h2>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="reveal surface neon-border rounded-xl bg-[#101522] p-6">
+            <i data-lucide="code" class="mb-5 text-cyan-400"></i>
+            <h3 class="font-bold">Frontend</h3>
+            <p class="muted mt-3 text-sm leading-7 text-gray-400">
+              HTML5<br />CSS3<br />JavaScript<br />Vue 3<br />React
+            </p>
+          </div>
+
+          <div class="reveal surface neon-border rounded-xl bg-[#101522] p-6">
+            <i data-lucide="server" class="mb-5 text-purple-400"></i>
+            <h3 class="font-bold">Backend</h3>
+            <p class="muted mt-3 text-sm leading-7 text-gray-400">
+              PHP<br />Laravel<br />REST APIs
+            </p>
+          </div>
+
+          <div class="reveal surface neon-border rounded-xl bg-[#101522] p-6">
+            <i data-lucide="database" class="mb-5 text-pink-400"></i>
+            <h3 class="font-bold">Database</h3>
+            <p class="muted mt-3 text-sm leading-7 text-gray-400">
+              MySQL<br />SQL
+            </p>
+          </div>
+
+          <div class="reveal surface neon-border rounded-xl bg-[#101522] p-6">
+            <i data-lucide="wrench" class="mb-5 text-cyan-400"></i>
+            <h3 class="font-bold">Tools</h3>
+            <p class="muted mt-3 text-sm leading-7 text-gray-400">
+              Git<br />GitHub<br />VS Code<br />Tailwind CSS
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="px-6 py-28">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal mb-14">
+          <p class="font-mono text-sm neon-text">// 03. SELECTED WORKS</p>
+          <h2 class="mt-3 text-4xl font-bold">
+            Featured <span class="gradient-text">projects.</span>
+          </h2>
+        </div>
+
+        <div class="grid gap-7 md:grid-cols-2">
+          <article
+            class="reveal surface neon-border overflow-hidden rounded-xl bg-[#101522]"
+          >
+            <div
+              class="flex h-52 items-center justify-center bg-gradient-to-br from-cyan-950 to-[#101522]"
+            >
+              <!-- <i data-lucide="map-pin" class="h-16 w-16 text-cyan-400"></i> -->
+              <img
+                src="images/community-tracker-app.png"
+                alt="Cyberpunk developer avatar"
+                class="h-full w-full object-cover"
+              />
+            </div>
+
+            <div class="p-7">
+              <span class="font-mono text-xs text-cyan-400">
+                FEATURED PROJECT / 01
+              </span>
+
+              <h3 class="mt-3 text-xl font-bold">Community Issue Tracker</h3>
+
+              <p class="muted mt-3 text-sm leading-7 text-gray-400">
+                A web-based platform for reporting, tracking, and managing
+                community issues with role-based access and notifications.
+              </p>
+
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span
+                  class="rounded bg-cyan-400/10 px-3 py-1 text-xs text-cyan-400"
+                  >Laravel</span
+                >
+                <span
+                  class="rounded bg-purple-400/10 px-3 py-1 text-xs text-purple-400"
+                  >Vue 3</span
+                >
+                <span
+                  class="rounded bg-pink-400/10 px-3 py-1 text-xs text-pink-400"
+                  >Tailwind</span
+                >
+              </div>
+
+              <a
+                href="https://community-issue-tracker-client-v2.vercel.app"
+                target="_blank"
+                class="mt-7 inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-white"
+              >
+                Go to project
+                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+              </a>
+            </div>
+          </article>
+
+          <article
+            class="reveal surface neon-border overflow-hidden rounded-xl bg-[#101522]"
+          >
+            <div
+              class="flex h-52 items-center justify-center bg-gradient-to-br from-purple-950 to-[#101522]"
+            >
+              <i
+                data-lucide="brain-circuit"
+                class="h-16 w-16 text-purple-400"
+              ></i>
+            </div>
+
+            <div class="p-7">
+              <span class="font-mono text-xs text-purple-400">
+                FEATURED PROJECT / 02
+              </span>
+
+              <h3 class="mt-3 text-xl font-bold">AI Knowledge Base</h3>
+
+              <p class="muted mt-3 text-sm leading-7 text-gray-400">
+                A knowledge management system with website crawling, document
+                processing, and AI-powered information retrieval.
+              </p>
+
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span
+                  class="rounded bg-cyan-400/10 px-3 py-1 text-xs text-cyan-400"
+                  >PHP</span
+                >
+                <span
+                  class="rounded bg-purple-400/10 px-3 py-1 text-xs text-purple-400"
+                  >JavaScript</span
+                >
+                <span
+                  class="rounded bg-pink-400/10 px-3 py-1 text-xs text-pink-400"
+                  >Node.js</span
+                >
+              </div>
+
+              <a
+                href="#contact"
+                class="mt-7 inline-flex items-center gap-2 text-sm text-purple-400 hover:text-white"
+              >
+                Project Details
+                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="grid-bg px-6 py-28">
+      <div class="reveal mx-auto max-w-3xl text-center">
+        <p class="font-mono text-sm neon-text">// 04. GET IN TOUCH</p>
+
+        <h2 class="mt-5 text-4xl font-extrabold sm:text-6xl">
+          Let's build something
+          <span class="gradient-text">great.</span>
+        </h2>
+
+        <p class="muted mx-auto mt-6 max-w-xl leading-8 text-gray-400">
+          Have a project in mind or looking for a developer? Let's connect and
+          create something meaningful.
+        </p>
+
+        <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=juliusalivio1999@example.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-9 inline-flex items-center gap-3 rounded-lg bg-cyan-400 px-7 py-4 font-semibold text-black transition hover:scale-105 hover:bg-cyan-300"
+        >
+          <i data-lucide="mail"></i>
+          Get In Touch
+        </a>
+
+        <div class="mt-12 flex justify-center gap-7 text-gray-400">
+          <a href="#" aria-label="GitHub" class="hover:text-cyan-400">
+            <i data-lucide="github"></i>
+          </a>
+          <a href="#" aria-label="LinkedIn" class="hover:text-cyan-400">
+            <i data-lucide="linkedin"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 px-6 py-7">
+      <div
+        class="mx-auto flex max-w-6xl flex-col justify-between gap-3 text-center text-xs text-gray-500 sm:flex-row sm:text-left"
+      >
+        <p>© <span id="year"></span> Julius Alivio. All rights reserved.</p>
+
+        <p class="font-mono">
+          DESIGNED WITH <span class="text-cyan-400">♥</span> AND CODE
+        </p>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button
+      id="backToTop"
+      aria-label="Back to top"
+      title="Back to top"
+      class="fixed bottom-8 right-8 z-50 flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-400/30 bg-[#101522]/90 text-cyan-400 shadow-neon backdrop-blur-xl opacity-0 invisible translate-y-4 transition-all duration-300 hover:border-cyan-400 hover:bg-cyan-400 hover:text-black"
+    >
+      <i data-lucide="arrow-up" class="h-5 w-5"></i>
+    </button>
+
+    <!-- JAVASCRIPT -->
+    <script>
+      // Lucide icons
+      lucide.createIcons();
+
+      // Theme toggle
+      const themeToggle = document.getElementById("themeToggle");
+
+      themeToggle.addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+
+        const isDark = document.documentElement.classList.contains("dark");
+
+        themeToggle.innerHTML = isDark
+          ? '<i data-lucide="sun" class="h-5 w-5"></i>'
+          : '<i data-lucide="moon" class="h-5 w-5"></i>';
+
+        lucide.createIcons();
+      });
+
+      // Mobile navigation
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      menuToggle.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      document.querySelectorAll("#mobileMenu a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+        });
+      });
+
+      // Reveal animations
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.15,
+        },
+      );
+
+      document.querySelectorAll(".reveal").forEach((element) => {
+        observer.observe(element);
+      });
+
+      // Current year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Active Navigation on Scroll
+      const sections = document.querySelectorAll("section[id]");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const currentId = entry.target.id;
+
+              navLinks.forEach((link) => {
+                const isActive = link.getAttribute("href") === `#${currentId}`;
+
+                link.classList.toggle("active", isActive);
+
+                if (isActive) {
+                  link.setAttribute("aria-current", "location");
+                } else {
+                  link.removeAttribute("aria-current");
+                }
+              });
+            }
+          });
+        },
+        {
+          root: null,
+          rootMargin: "-35% 0px -55% 0px",
+          threshold: 0,
+        },
+      );
+
+      sections.forEach((section) => {
+        sectionObserver.observe(section);
+      });
+
+      // Scroll Progress Indicator
+      const scrollProgress = document.getElementById("scrollProgress");
+
+      function updateScrollProgress() {
+        const scrollTop = window.scrollY;
+
+        const scrollHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = scrollHeight > 0 ? scrollTop / scrollHeight : 0;
+
+        scrollProgress.style.transform = `scaleX(${progress})`;
+      }
+
+      window.addEventListener("scroll", updateScrollProgress, {
+        passive: true,
+      });
+
+      window.addEventListener("resize", updateScrollProgress);
+
+      updateScrollProgress();
+
+      // Back to Top - Auto Show After 3 Seconds
+      const backToTop = document.getElementById("backToTop");
+
+      let scrollTimeout;
+
+      function handleScroll() {
+        // Hide button immediately when scrolling resumes
+        backToTop.classList.add("opacity-0", "invisible", "translate-y-4");
+        backToTop.classList.remove("opacity-100", "visible", "translate-y-0");
+
+        clearTimeout(scrollTimeout);
+
+        // Only show after scrolling has stopped for .5 seconds
+        if (window.scrollY > 100) {
+          scrollTimeout = setTimeout(() => {
+            backToTop.classList.remove(
+              "opacity-0",
+              "invisible",
+              "translate-y-4",
+            );
+
+            backToTop.classList.add("opacity-100", "visible", "translate-y-0");
+          }, 500);
+        }
+      }
+
+      // Listen for scrolling
+      window.addEventListener("scroll", handleScroll, {
+        passive: true,
+      });
+
+      // Back to top click
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+    </script>
+  </body>
+</html>
